@@ -1,0 +1,4 @@
+numpy>=2.0
+scikit-learn>=1.5
+pydantic>=2.7
+requests>=2.31

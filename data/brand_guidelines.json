@@ -1,0 +1,202 @@
+[
+  {
+    "brand_id": "kyoto_bloom_matcha",
+    "brand_name": "Kyoto Bloom Matcha",
+    "industry": "Artisanal Beverage & Tea Cafe (Hong Kong)",
+    "tone_of_voice": "Calm, minimalist, refined, botanical — never loud or discount-heavy.",
+    "approved_palette": ["#1B4332", "#40916C", "#D8F3DC", "#F8F9FA", "#1F2933"],
+    "primary_color": "#1B4332",
+    "accent_color": "#40916C",
+    "background_color": "#F8F9FA",
+    "surface_color": "#D8F3DC",
+    "text_color": "#1F2933",
+    "approved_fonts": ["Georgia", "Inter"],
+    "primary_font": "Georgia",
+    "design_rules": [
+      "Always use generous whitespace on the #F8F9FA light canvas.",
+      "Headline must use Georgia serif in #1B4332 or #1F2933.",
+      "CTA pill button uses #40916C accent with high-contrast #F8F9FA text.",
+      "Never use neon red, bright yellow, or Comic Sans."
+    ]
+  },
+  {
+    "brand_id": "novapulse_ai",
+    "brand_name": "NovaPulse AI",
+    "industry": "B2B Developer Analytics & LLM Telemetry SaaS",
+    "tone_of_voice": "Crisp, technical, confident, metric-driven.",
+    "approved_palette": ["#0F172A", "#1E293B", "#38BDF8", "#818CF8", "#F8FAFC"],
+    "primary_color": "#38BDF8",
+    "accent_color": "#818CF8",
+    "background_color": "#0F172A",
+    "surface_color": "#1E293B",
+    "text_color": "#F8FAFC",
+    "approved_fonts": ["Inter", "JetBrains Mono"],
+    "primary_font": "Inter",
+    "design_rules": [
+      "Always use dark slate canvas #0F172A with #1E293B card panels.",
+      "Primary highlights use #38BDF8 sky cyan or #818CF8 indigo.",
+      "Use clean geometric shapes and Inter sans-serif typography.",
+      "Never use pastel pink or serif fonts."
+    ]
+  },
+  {
+    "brand_id": "harbour_stride",
+    "brand_name": "Harbour Stride Run Club",
+    "industry": "Athletic Apparel & Community Running Fitness",
+    "tone_of_voice": "Energetic, bold, community-first, action-oriented.",
+    "approved_palette": ["#111827", "#F97316", "#FDBA74", "#FFFFFF", "#374151"],
+    "primary_color": "#F97316",
+    "accent_color": "#FDBA74",
+    "background_color": "#111827",
+    "surface_color": "#374151",
+    "text_color": "#FFFFFF",
+    "approved_fonts": ["Montserrat", "Arial"],
+    "primary_font": "Montserrat",
+    "design_rules": [
+      "High-contrast charcoal #111827 canvas with bold #F97316 orange accents.",
+      "Typography must use Montserrat bold uppercase headlines.",
+      "Include clear action-oriented CTA button with high contrast.",
+      "Never use muted green or serif fonts."
+    ]
+  },
+  {
+    "brand_id": "lumiere_botanicals",
+    "brand_name": "Lumiere Botanicals",
+    "industry": "Luxury Clean Skincare & Dermatology Beauty",
+    "tone_of_voice": "Serene, editorial, radiant, clinical luxury.",
+    "approved_palette": ["#FAF6F0", "#EFE3D3", "#8C5E3C", "#C59B6D", "#2E241F"],
+    "primary_color": "#8C5E3C",
+    "accent_color": "#C59B6D",
+    "background_color": "#FAF6F0",
+    "surface_color": "#EFE3D3",
+    "text_color": "#2E241F",
+    "approved_fonts": ["Playfair Display", "Georgia"],
+    "primary_font": "Playfair Display",
+    "design_rules": [
+      "Use warm cream #FAF6F0 canvas paired with soft sand #EFE3D3 surface.",
+      "Typography must use editorial serif Playfair Display or Georgia.",
+      "Maintain soft luxury contrast in #8C5E3C bronze and #2E241F espresso.",
+      "Never use neon cyan or harsh pure black #000000."
+    ]
+  },
+  {
+    "brand_id": "veridian_pay",
+    "brand_name": "Veridian Pay",
+    "industry": "Cross-Border Digital Banking & Fintech",
+    "tone_of_voice": "Trustworthy, transparent, modern, frictionless.",
+    "approved_palette": ["#052E2B", "#0D4F4A", "#10B981", "#A7F3D0", "#F0FDF9"],
+    "primary_color": "#10B981",
+    "accent_color": "#A7F3D0",
+    "background_color": "#052E2B",
+    "surface_color": "#0D4F4A",
+    "text_color": "#F0FDF9",
+    "approved_fonts": ["Inter", "Roboto"],
+    "primary_font": "Inter",
+    "design_rules": [
+      "Deep emerald trust canvas #052E2B with #0D4F4A card surface.",
+      "Use vibrant emerald #10B981 and mint #A7F3D0 for financial highlights.",
+      "Clean Inter sans-serif numerals and clear zero-fee messaging.",
+      "Never use alarm red or playful display fonts."
+    ]
+  },
+  {
+    "brand_id": "scholaria_edu",
+    "brand_name": "Scholaria Academy",
+    "industry": "Higher-Ed AI Tutoring & University EdTech",
+    "tone_of_voice": "Encouraging, scholarly, clear, structured.",
+    "approved_palette": ["#1E2761", "#3B5BDB", "#DBE4FF", "#FFFFFF", "#1F2937"],
+    "primary_color": "#1E2761",
+    "accent_color": "#3B5BDB",
+    "background_color": "#FFFFFF",
+    "surface_color": "#DBE4FF",
+    "text_color": "#1F2937",
+    "approved_fonts": ["Roboto", "Inter"],
+    "primary_font": "Roboto",
+    "design_rules": [
+      "Crisp academic white #FFFFFF canvas with soft periwinkle #DBE4FF panel.",
+      "Headlines and badges use deep university navy #1E2761.",
+      "Use clean Roboto typography with readable hierarchy.",
+      "Never use dark neon gamer aesthetics."
+    ]
+  },
+  {
+    "brand_id": "voltline_motors",
+    "brand_name": "VoltLine EV",
+    "industry": "Electric Vehicles & Smart Urban Mobility",
+    "tone_of_voice": "Sleek, futuristic, precision-engineered, sustainable.",
+    "approved_palette": ["#090D16", "#182235", "#06B6D4", "#E2E8F0", "#64748B"],
+    "primary_color": "#06B6D4",
+    "accent_color": "#E2E8F0",
+    "background_color": "#090D16",
+    "surface_color": "#182235",
+    "text_color": "#E2E8F0",
+    "approved_fonts": ["Montserrat", "Inter"],
+    "primary_font": "Montserrat",
+    "design_rules": [
+      "Midnight obsidian #090D16 canvas with metallic slate #182235 card.",
+      "Electric cyan #06B6D4 lines highlight range, speed, and zero-emission tech.",
+      "Typography uses sleek Montserrat geometric sans-serif.",
+      "Never use warm rustic brown or serif fonts."
+    ]
+  },
+  {
+    "brand_id": "azure_cove_resorts",
+    "brand_name": "Azure Cove Suites",
+    "industry": "Boutique Coastal Hospitality & Luxury Travel",
+    "tone_of_voice": "Breezy, sunlit, restorative, coastal elegance.",
+    "approved_palette": ["#F0F9FF", "#E0F2FE", "#0369A1", "#D97706", "#0C4A6E"],
+    "primary_color": "#0369A1",
+    "accent_color": "#D97706",
+    "background_color": "#F0F9FF",
+    "surface_color": "#E0F2FE",
+    "text_color": "#0C4A6E",
+    "approved_fonts": ["Georgia", "Montserrat"],
+    "primary_font": "Georgia",
+    "design_rules": [
+      "Airy sky #F0F9FF canvas and coastal mist #E0F2FE surface.",
+      "Ocean blue #0369A1 paired with warm sunset gold #D97706 CTA buttons.",
+      "Editorial Georgia typography evokes resort leisure.",
+      "Never use pitch black backgrounds."
+    ]
+  },
+  {
+    "brand_id": "pixel_forge_esports",
+    "brand_name": "PixelForge Arena",
+    "industry": "Competitive Gaming Hardware & Esports Tournaments",
+    "tone_of_voice": "Hype, sharp, competitive, high-FPS precision.",
+    "approved_palette": ["#120B29", "#241452", "#A855F7", "#22D3EE", "#F5F3FF"],
+    "primary_color": "#A855F7",
+    "accent_color": "#22D3EE",
+    "background_color": "#120B29",
+    "surface_color": "#241452",
+    "text_color": "#F5F3FF",
+    "approved_fonts": ["Montserrat", "JetBrains Mono"],
+    "primary_font": "Montserrat",
+    "design_rules": [
+      "Deep ultraviolet #120B29 canvas with #241452 arena card.",
+      "Electric purple #A855F7 and cyber cyan #22D3EE high-energy accents.",
+      "Bold geometric Montserrat headlines with crisp contrast.",
+      "Never use beige cream backgrounds or traditional serif fonts."
+    ]
+  },
+  {
+    "brand_id": "terraloom_apparel",
+    "brand_name": "TerraLoom Studio",
+    "industry": "Sustainable Organic Linen & Ethical Fashion",
+    "tone_of_voice": "Grounded, earthy, tactile, mindful craftsmanship.",
+    "approved_palette": ["#F5F2EB", "#E6DFD1", "#9A4A2E", "#5C6B49", "#2B2623"],
+    "primary_color": "#9A4A2E",
+    "accent_color": "#5C6B49",
+    "background_color": "#F5F2EB",
+    "surface_color": "#E6DFD1",
+    "text_color": "#2B2623",
+    "approved_fonts": ["Georgia", "Inter"],
+    "primary_font": "Georgia",
+    "design_rules": [
+      "Raw linen #F5F2EB canvas with warm oat #E6DFD1 surface.",
+      "Terracotta clay #9A4A2E and olive sage #5C6B49 natural earth tones.",
+      "Timeless Georgia serif headlines reflecting slow fashion.",
+      "Never use neon purple, electric cyan, or harsh metallic grays."
+    ]
+  }
+]

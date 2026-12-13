@@ -1,0 +1,162 @@
+[
+  {
+    "id": "camp_01",
+    "expected_brand_id": "kyoto_bloom_matcha",
+    "prompt": "Create a calm winter launch banner for Kyoto Bloom Matcha featuring Uji Ceremonial Latte with CTA 'Taste Today'.",
+    "headline": "Uji Ceremonial Latte",
+    "subhead": "Stone-ground first harvest, whisked fresh in Central.",
+    "cta": "Taste Today"
+  },
+  {
+    "id": "camp_02",
+    "expected_brand_id": "kyoto_bloom_matcha",
+    "prompt": "Design a refined botanical tea cafe member card for Kyoto Bloom Matcha promoting the Autumn Tasting Flight.",
+    "headline": "Autumn Tasting Flight",
+    "subhead": "Three single-origin Uji teas paired with handmade wagashi.",
+    "cta": "Reserve Seat"
+  },
+  {
+    "id": "camp_03",
+    "expected_brand_id": "novapulse_ai",
+    "prompt": "Build a dark B2B SaaS product launch graphic for NovaPulse AI announcing Real-Time Latency Telemetry.",
+    "headline": "Real-Time Latency Telemetry",
+    "subhead": "Trace every LLM token and RAG hop under 12ms overhead.",
+    "cta": "Start Free"
+  },
+  {
+    "id": "camp_04",
+    "expected_brand_id": "novapulse_ai",
+    "prompt": "Create a developer conference promo banner for NovaPulse AI highlighting Automated Eval Pipelines.",
+    "headline": "Automated Eval Pipelines",
+    "subhead": "Catch prompt and retrieval regressions before production.",
+    "cta": "Read Docs"
+  },
+  {
+    "id": "camp_05",
+    "expected_brand_id": "harbour_stride",
+    "prompt": "Generate an energetic event banner for Harbour Stride Run Club promoting Victoria Harbour 10K Night Run.",
+    "headline": "HARBOUR 10K NIGHT RUN",
+    "subhead": "Saturday 7:30 PM at Tamar Park — All paces welcome.",
+    "cta": "Join Run"
+  },
+  {
+    "id": "camp_06",
+    "expected_brand_id": "harbour_stride",
+    "prompt": "Design a bold athletic gear drop promo for Harbour Stride Run Club for UltraLight Carbon Trainer.",
+    "headline": "ULTRALIGHT CARBON TRAINER",
+    "subhead": "Engineered for humid Hong Kong summer tempo miles.",
+    "cta": "Shop Drop"
+  },
+  {
+    "id": "camp_07",
+    "expected_brand_id": "lumiere_botanicals",
+    "prompt": "Create a serene luxury skincare launch banner for Lumiere Botanicals featuring Ceramide Glow Serum.",
+    "headline": "Ceramide Glow Serum",
+    "subhead": "Clinically proven barrier hydration in warm botanical oils.",
+    "cta": "Discover Now"
+  },
+  {
+    "id": "camp_08",
+    "expected_brand_id": "lumiere_botanicals",
+    "prompt": "Design an editorial clean dermatology beauty holiday gift set promo for Lumiere Botanicals.",
+    "headline": "The Winter Radiance Edit",
+    "subhead": "Three full-size dermatologist-tested essentials in a linen box.",
+    "cta": "Explore Gift"
+  },
+  {
+    "id": "camp_09",
+    "expected_brand_id": "veridian_pay",
+    "prompt": "Build a trustworthy cross-border digital banking banner for Veridian Pay promoting Zero-Fee HKD to USD Transfers.",
+    "headline": "Zero-Fee Global Transfers",
+    "subhead": "Send HKD, USD, and GBP instantly at real interbank FX rates.",
+    "cta": "Open Account"
+  },
+  {
+    "id": "camp_10",
+    "expected_brand_id": "veridian_pay",
+    "prompt": "Create a modern fintech virtual multi-currency card launch banner for Veridian Pay business teams.",
+    "headline": "Smart Multi-Currency Cards",
+    "subhead": "Automated expense controls across 40+ currencies in seconds.",
+    "cta": "Get Card"
+  },
+  {
+    "id": "camp_11",
+    "expected_brand_id": "scholaria_edu",
+    "prompt": "Design a clean university EdTech banner for Scholaria Academy introducing the Socratic Exam Prep Tutor.",
+    "headline": "Socratic Exam Prep Tutor",
+    "subhead": "Step-by-step guided hints aligned to your lecture syllabus.",
+    "cta": "Try Free"
+  },
+  {
+    "id": "camp_12",
+    "expected_brand_id": "scholaria_edu",
+    "prompt": "Create an encouraging higher-education AI tutoring workshop announcement for Scholaria Academy.",
+    "headline": "AI Literacy Boot Camp",
+    "subhead": "Master critical verification and rubric feedback for finals.",
+    "cta": "Register Now"
+  },
+  {
+    "id": "camp_13",
+    "expected_brand_id": "voltline_motors",
+    "prompt": "Generate a sleek futuristic electric vehicle launch banner for VoltLine EV unveiling the Aero-7 Fastback.",
+    "headline": "THE NEW AERO-7 EV",
+    "subhead": "680 km WLTP range. 10–80% fast charge in 16 minutes.",
+    "cta": "Book Test Drive"
+  },
+  {
+    "id": "camp_14",
+    "expected_brand_id": "voltline_motors",
+    "prompt": "Build a smart urban mobility OTA software update announcement graphic for VoltLine EV drivers.",
+    "headline": "Autopilot OS 4.2 Live",
+    "subhead": "Smarter city lane navigation and predictive battery preheat.",
+    "cta": "View Release"
+  },
+  {
+    "id": "camp_15",
+    "expected_brand_id": "azure_cove_resorts",
+    "prompt": "Create a breezy luxury coastal travel getaway banner for Azure Cove Suites promoting Sunset Villa Escapes.",
+    "headline": "Sunset Cliffside Villas",
+    "subhead": "Complimentary private catamaran cruise on 3-night stays.",
+    "cta": "Book Escape"
+  },
+  {
+    "id": "camp_16",
+    "expected_brand_id": "azure_cove_resorts",
+    "prompt": "Design a sunlit boutique hospitality spa retreat invitation for Azure Cove Suites wellness guests.",
+    "headline": "Oceanfront Wellness Retreat",
+    "subhead": "Four days of thalassotherapy, yoga, and Mediterranean dining.",
+    "cta": "View Suites"
+  },
+  {
+    "id": "camp_17",
+    "expected_brand_id": "pixel_forge_esports",
+    "prompt": "Generate a hype esports tournament announcement banner for PixelForge Arena Winter Championship.",
+    "headline": "WINTER ARENA FINALS",
+    "subhead": "$50,000 prize pool • Live 240Hz LAN showdown in Kowloon.",
+    "cta": "Claim Pass"
+  },
+  {
+    "id": "camp_18",
+    "expected_brand_id": "pixel_forge_esports",
+    "prompt": "Build a sharp competitive gaming hardware launch graphic for PixelForge Arena Pro 8K Wireless Mouse.",
+    "headline": "PHANTOM 8K PRO MOUSE",
+    "subhead": "42g magnesium shell with 0.125ms optical switch polling.",
+    "cta": "Pre-Order"
+  },
+  {
+    "id": "camp_19",
+    "expected_brand_id": "terraloom_apparel",
+    "prompt": "Create an earthy sustainable organic linen collection banner for TerraLoom Studio Spring Capsule.",
+    "headline": "Organic Linen Capsule",
+    "subhead": "Small-batch Belgian flax dyed with natural botanical pigments.",
+    "cta": "Shop Capsule"
+  },
+  {
+    "id": "camp_20",
+    "expected_brand_id": "terraloom_apparel",
+    "prompt": "Design a mindful ethical fashion garment repair & circular wardrobe event card for TerraLoom Studio.",
+    "headline": "Mend & Renew Workshop",
+    "subhead": "Bring your well-loved pieces for complimentary visible mending.",
+    "cta": "RSVP Free"
+  }
+]

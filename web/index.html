@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand-Aware LLM-to-SVG Studio</title>
+  <style>
+    :root { --bg:#0b1120; --card:#131c31; --card2:#1b2844; --border:#2a3a5c; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --bad:#f87171; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); max-width: 1220px; margin-inline: auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .pill { background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; color: var(--ok); }
+    .layout { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
+    input[type="text"], textarea, select { padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; width: 100%; }
+    .preset-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .preset-row select { flex: 1; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button { padding: 10px 14px; border-radius: 8px; border: none; background: var(--accent); color: #082f49; font-weight: 700; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+    button.sec { background: var(--card2); color: var(--text); border: 1px solid var(--border); font-weight: 600; font-size: 0.82rem; padding: 9px 11px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .brand-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .brand-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; transition: border-color 0.15s; }
+    .brand-chip:hover { border-color: var(--accent); }
+    .swatches { display: flex; gap: 5px; margin-top: 6px; align-items: center; }
+    .swatch { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #475569; }
+    .result-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .svg-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .svg-card svg { width: 100%; height: auto; border-radius: 8px; display: block; margin-top: 10px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-ok { background: #064e3b; color: #a7f3d0; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
+    .badge-bad { background: #450a0a; color: #fecaca; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; }
+    .metrics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+    .error { color: var(--bad); font-size: 0.9rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Brand-Aware LLM-to-SVG Studio</h1>
+      <p class="sub">10 indexed customer brand kits &amp; 20 campaign presets — or write any custom brief to generate &amp; audit an editable SVG banner.</p>
+    </div>
+    <div id="modePill" class="pill">Loading...</div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: INPUT FORM + LOADED BRANDS -->
+    <section class="panel">
+      <h2>1. Campaign Brief &amp; Presets</h2>
+
+      <div class="preset-row">
+        <select id="presetSelect" aria-label="Choose a campaign preset">
+          <option value="">Loading 20 presets...</option>
+        </select>
+        <button id="randomPresetBtn" type="button" class="sec">Random</button>
+      </div>
+
+      <form id="genForm">
+        <label>
+          Natural-Language Campaign Prompt (used by Brand RAG):
+          <textarea id="prompt" rows="3" required></textarea>
+        </label>
+        <label>
+          Banner Headline:
+          <input id="headline" type="text" required />
+        </label>
+        <label>
+          Subheadline:
+          <input id="subhead" type="text" />
+        </label>
+        <label>
+          Call-to-Action Button:
+          <input id="cta" type="text" required />
+        </label>
+        <label class="check-row" style="flex-direction: row;">
+          <input id="compareBaseline" type="checkbox" checked />
+          Compare side-by-side against Baseline (No RAG)
+        </label>
+        <div class="btn-row">
+          <button id="genBtn" type="submit">Generate On-Brand SVG</button>
+          <button id="downloadBtn" type="button" class="sec" disabled>Download .svg</button>
+        </div>
+        <div id="errBox" class="error"></div>
+      </form>
+
+      <div class="brand-list">
+        <strong id="brandCountLabel" style="font-size:0.88rem;">Indexed Brand Kits (click any brand to load a preset!)</strong>
+        <div id="brandsContainer" class="sub">Loading brands...</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE SVG OUTPUT + EVAL BREAKDOWN -->
+    <section class="panel">
+      <h2>2. Generated Vector Banners &amp; Brand Consistency Audit</h2>
+      <div id="outputArea" class="result-grid">
+        <p class="sub">Pick any of the <strong>20 presets</strong> (or click any brand card on the left) and press <strong>Generate On-Brand SVG</strong>!</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let allPresets = [];
+    let allBrands = [];
+    let latestSvg = "";
+    let latestBrandId = "banner";
+
+    function applyPreset(p) {
+      if (!p) return;
+      document.getElementById("prompt").value = p.prompt;
+      document.getElementById("headline").value = p.headline;
+      document.getElementById("subhead").value = p.subhead;
+      document.getElementById("cta").value = p.cta;
+    }
+
+    async function loadStudioData() {
+      const res = await fetch("/api/brands");
+      const data = await res.json();
+      allBrands = data.brands || [];
+      allPresets = data.presets || [];
+
+      document.getElementById("modePill").textContent =
+        `Mode: ${data.mode} | ${allBrands.length} Brands • ${allPresets.length} Presets`;
+      document.getElementById("brandCountLabel").textContent =
+        `Indexed Brand Kits (${allBrands.length}) — click any brand to try it!`;
+
+      // Populate 20-preset dropdown
+      const select = document.getElementById("presetSelect");
+      select.innerHTML = "";
+      allPresets.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `[${p.id}] ${p.headline}`;
+        select.appendChild(opt);
+      });
+      if (allPresets.length > 0) applyPreset(allPresets[0]);
+
+      // Populate clickable brand cards with color swatches
+      const container = document.getElementById("brandsContainer");
+      container.innerHTML = "";
+      for (const b of allBrands) {
+        const div = document.createElement("div");
+        div.className = "brand-chip";
+        div.title = "Click to load a campaign preset for " + b.brand_name;
+
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.style.fontSize = "0.86rem";
+        title.textContent = `${b.brand_name} • ${b.primary_font}`;
+        div.appendChild(title);
+
+        const ind = document.createElement("div");
+        ind.style.fontSize = "0.76rem";
+        ind.style.color = "#94a3b8";
+        ind.textContent = b.industry;
+        div.appendChild(ind);
+
+        const swatches = document.createElement("div");
+        swatches.className = "swatches";
+        for (const hex of b.approved_palette) {
+          const s = document.createElement("span");
+          s.className = "swatch";
+          s.style.background = hex;
+          s.title = hex;
+          swatches.appendChild(s);
+        }
+        div.appendChild(swatches);
+
+        div.addEventListener("click", () => {
+          const matchIdx = allPresets.findIndex((p) => p.expected_brand_id === b.brand_id);
+          if (matchIdx >= 0) {
+            select.value = String(matchIdx);
+            applyPreset(allPresets[matchIdx]);
+            document.getElementById("genForm").requestSubmit();
+          }
+        });
+        container.appendChild(div);
+      }
+    }
+
+    document.getElementById("presetSelect").addEventListener("change", (e) => {
+      const idx = Number(e.target.value);
+      if (!Number.isNaN(idx) && allPresets[idx]) applyPreset(allPresets[idx]);
+    });
+
+    document.getElementById("randomPresetBtn").addEventListener("click", () => {
+      if (!allPresets.length) return;
+      const idx = Math.floor(Math.random() * allPresets.length);
+      document.getElementById("presetSelect").value = String(idx);
+      applyPreset(allPresets[idx]);
+      document.getElementById("genForm").requestSubmit();
+    });
+
+    function renderResultCard(title, svgMarkup, evalObj, isGood, extraText) {
+      const card = document.createElement("div");
+      card.className = "svg-card";
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      const h = document.createElement("strong");
+      h.textContent = title;
+      const badge = document.createElement("span");
+      badge.className = isGood ? "badge-ok" : "badge-bad";
+      badge.textContent = `Brand Score: ${evalObj.overall_score}/100`;
+      bar.appendChild(h);
+      bar.appendChild(badge);
+      card.appendChild(bar);
+
+      const metrics = document.createElement("div");
+      metrics.className = "metrics";
+      metrics.textContent =
+        `XML: ${evalObj.xml_valid ? "Valid" : "Invalid"} • ` +
+        `Palette: ${(evalObj.palette_compliance * 100).toFixed(0)}% • ` +
+        `Fonts: ${(evalObj.font_compliance * 100).toFixed(0)}% • ` +
+        `In-Bounds: ${evalObj.layout_in_bounds ? "Yes" : "No"}` +
+        (extraText ? ` • ${extraText}` : "");
+      card.appendChild(metrics);
+
+      const wrap = document.createElement("div");
+      wrap.innerHTML = svgMarkup;
+      card.appendChild(wrap);
+      return card;
+    }
+
+    document.getElementById("genForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("errBox");
+      const genBtn = document.getElementById("genBtn");
+      errBox.textContent = "";
+      genBtn.disabled = true;
+      genBtn.textContent = "Generating...";
+
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            prompt: document.getElementById("prompt").value,
+            headline: document.getElementById("headline").value,
+            subhead: document.getElementById("subhead").value,
+            cta: document.getElementById("cta").value,
+            compare_baseline: document.getElementById("compareBaseline").checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        latestSvg = data.on_brand.svg;
+        latestBrandId = data.matched_brand.brand_id;
+        document.getElementById("downloadBtn").disabled = false;
+
+        const out = document.getElementById("outputArea");
+        out.innerHTML = "";
+        out.appendChild(
+          renderResultCard(
+            `v2 On-Brand Output — RAG Matched: ${data.matched_brand.brand_name} (score ${data.retrieval_score})`,
+            data.on_brand.svg,
+            data.on_brand.eval,
+            true,
+            `Critic Repairs: ${data.on_brand.repair_iterations}`
+          )
+        );
+        if (data.baseline) {
+          out.appendChild(
+            renderResultCard(
+              "v1 Baseline (No Brand RAG — For Comparison)",
+              data.baseline.svg,
+              data.baseline.eval,
+              false,
+              `Violations: ${data.baseline.eval.violations.length}`
+            )
+          );
+        }
+      } catch (err) {
+        errBox.textContent = err.message;
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = "Generate On-Brand SVG";
+      }
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!latestSvg) return;
+      const blob = new Blob([latestSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${latestBrandId}_banner.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    loadStudioData();
+  </script>
+</body>
+</html>

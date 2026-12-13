@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+outputs/*.svg
+outputs/gallery.html
+.DS_Store
