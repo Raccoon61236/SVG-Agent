@@ -1,4 +1,4 @@
-# Brand-Aware LLM-to-SVG Marketing Agent & Evaluation Pipeline
+# Brand-Aware LLM-to-SVG Marketing Agent & Evaluation Pipeline (This project is still in progress!)
 
 An end-to-end AI marketing prototype that converts natural-language campaign briefs into **on-brand, editable `<svg>` vector banners** using **Brand Guideline RAG** and a **programmatic critic/self-repair evaluation loop**.
 
